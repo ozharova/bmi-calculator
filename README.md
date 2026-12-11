@@ -39,15 +39,25 @@ The server calculates BMI with the formula weight / (height * height). It then a
 
 ![BMI formula and category conditions](screenshots/05-bmi-calculation-and-categories.png)
 
-### 6. User Interface
+### 6. HTML Form
 
-I made a form for weight and height and added simple CSS for the card, input fields, and button.
+I created a form with fields for weight and height and a button to submit the values.
 
-![Calculator form and CSS styling](screenshots/06-css-styling.png)
+![HTML form code](screenshots/06-html-form.png)
+
+### 7. CSS Styling
+
+I added simple CSS for the page, card, input fields, and button.
+
+![CSS styling code](screenshots/06-css-styling.png)
+
+### 8. User Interface
+
+I opened the calculator in the browser and viewed the form.
 
 ![BMI calculator form in the browser](screenshots/07-calculator-form.png)
 
-### 7. Result
+### 9. Result
 
 After the user submits the form, the page displays the BMI value and its category in the same card.
 
