@@ -1,22 +1,22 @@
-const express = require("express"); // подключает библиотеку express
-const app = express(); // создаем приложение express
-app.use(express.urlencoded({ extended: true })); // обрботчик данных HTML формы
-app.get("/", function(req, res) { // обработчик GET запроса
-  res.sendFile(__dirname + "/public/index.html"); // __dirname — специальная переменная Node.js, в которой записан путь к папке. у меня это папка проекта "bmi-calculator"
+const express = require("express");  
+const app = express(); 
+app.use(express.urlencoded({ extended: true })); 
+app.get("/", function(req, res) { 
+  res.sendFile(__dirname + "/public/index.html");
 });
 app.use(express.static(__dirname + "/public"));
 
-app.post("/calculate-bmi", function(req, res) { // обработчик POST запроса
-  const weight = Number(req.body.weight); // преобразование в числа потомучто на сервер форма передается как строка
+app.post("/calculate-bmi", function(req, res) { 
+  const weight = Number(req.body.weight); 
   const height = Number(req.body.height);
   if (
-    req.body.weight === "" || req.body.height === "" //проверка что число не пустое
+    req.body.weight === "" || req.body.height === "" 
   ) {return res.send("Please enter both weight and height.");}
   if (
-    !Number.isFinite(weight) || !Number.isFinite(height) || //провяет что число конечное
+    !Number.isFinite(weight) || !Number.isFinite(height) || 
     weight <= 0 || height <= 0
   ) {return res.send("Both must be finite numbers greater than 0.");}
-  const bmi = weight / (height * height); // формула расчета BMI
+  const bmi = weight / (height * height); 
   let category;
   let color;
   if (bmi < 18.5) {
@@ -64,9 +64,9 @@ app.post("/calculate-bmi", function(req, res) { // обработчик POST з�
       </body>
     </html>
   `);
-})
+});
 
 
 app.listen(3000, function() {
-  console.log("Server is running on port 3000"); // запуск сервера на порту 3000 и проверка в терминале
+  console.log("Server is running on port 3000"); 
 });
